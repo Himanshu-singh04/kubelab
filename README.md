@@ -2,6 +2,8 @@
 
 Explore Kubernetes by breaking a simulated cluster and watching it recover. All state lives in the browser. No credentials, backend, or Kubernetes installation are needed.
 
+[Download the standalone simulator](https://github.com/vinpuj/kubelab/raw/refs/heads/main/docs/index.html) and open the saved HTML file in your browser.
+
 ## Run locally
 
 Use Node.js 24 and npm.
@@ -12,6 +14,10 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. Run `npm test` to check the simulation and `npm run build` to generate a static site in `dist/`. For offline use, open `dist/KubeLab.html` directly in a browser.
+
+## GitHub Pages
+
+The Pages build lives in `docs/index.html`. After changes, run `npm run build` and copy `dist/KubeLab.html` to `docs/index.html`. Publish the `/docs` folder of the main branch in GitHub Pages settings.
 
 ## First experiment
 
