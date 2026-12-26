@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test",
     "dev": "vite",
-    "build": "vite build --base=./ && node offline.js"
+    "build": "vite build --base=./ && node offline.js",
+    "build:pages": "npm run build && node -e \"require('node:fs').copyFileSync('dist/KubeLab.html','docs/index.html')\"",
+    "test:browser": "node scripts/browser-check.mjs"
   },
   "keywords": [],
   "license": "MIT",
@@ -17,6 +19,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "vite": "^8.4.6"
   }

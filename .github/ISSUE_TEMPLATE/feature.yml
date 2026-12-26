@@ -1,0 +1,21 @@
+name: Suggest an improvement
+description: Propose a feature, accessibility improvement or documentation change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is difficult today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What should change?
+      description: Describe the smallest useful change and how someone could verify it offline.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives, references or trade-offs

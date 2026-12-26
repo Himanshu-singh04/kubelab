@@ -1,8 +1,36 @@
 # KubeLab
 
-Explore Kubernetes by breaking a simulated cluster and watching it recover. All state lives in the browser. No credentials, backend, or Kubernetes installation are needed.
+[![Checks](https://github.com/vinpuj/kubelab/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/vinpuj/kubelab/actions/workflows/checks.yml)
+[![License](https://img.shields.io/github/license/vinpuj/kubelab)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/vinpuj/kubelab/good%20first%20issue)](https://github.com/vinpuj/kubelab/contribute)
 
-[Download the standalone simulator](https://github.com/vinpuj/kubelab/raw/refs/heads/main/docs/index.html) and open the saved HTML file in your browser.
+**Learn Kubernetes by breaking a cluster and watching it recover.** Delete a pod, take a worker offline or deploy a new version. Follow the requests on the map and read the event log to see what happened.
+
+**[Launch KubeLab](https://vinpuj.github.io/kubelab/)** · [Download offline HTML](https://github.com/vinpuj/kubelab/raw/refs/heads/main/docs/index.html) · [Ask a question](https://github.com/vinpuj/kubelab/issues/1) · [Find a first issue](https://github.com/vinpuj/kubelab/contribute)
+
+KubeLab runs entirely in your browser. No account, cloud bill, credentials or Kubernetes installation required. To work offline, open the downloaded HTML file in a browser.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/playground.png">
+  <img src="media/recovery.gif" alt="Deleting a frontend pod removes its service endpoint. A replacement starts and becomes ready on the cluster map.">
+</picture>
+
+## Choose a learning path
+
+| Try this | What to watch |
+| --- | --- |
+| Follow a request | Trace traffic from Ingress through a Service to a pod and its container. |
+| Self-healing | Compare the deleted pod’s ID with the replacement in the log. |
+| Scale with demand | Raise traffic and compare the two apps in Metrics. |
+| Survive an outage | Predict where the scheduler will place replacements. |
+
+Ready to experiment? Switch to **Advanced** for manual replica counts, version labels and CPU targets. Try the three **Challenges** to ship an app, handle peak traffic and recover on one worker.
+
+## Join the project
+
+You can improve KubeLab without running a real cluster. [Write a glossary](https://github.com/vinpuj/kubelab/issues/2), [test an autoscaling limit](https://github.com/vinpuj/kubelab/issues/4) or [improve an empty state](https://github.com/vinpuj/kubelab/issues/5). Check each issue for work in progress.
+
+[Contribution guide](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Open tasks](https://github.com/vinpuj/kubelab/labels/help%20wanted) · [Report a bug or propose a lesson](https://github.com/vinpuj/kubelab/issues/new/choose)
 
 ## Run locally
 
@@ -15,9 +43,7 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm test` to check the simulation and `npm run build` to generate a static site in `dist/`. For offline use, open `dist/KubeLab.html` directly in a browser.
 
-## GitHub Pages
-
-The Pages build lives in `docs/index.html`. After changes, run `npm run build` and copy `dist/KubeLab.html` to `docs/index.html`. Publish the `/docs` folder of the main branch in GitHub Pages settings.
+Run `npm run build:pages` to rebuild the standalone GitHub Pages file in `docs/index.html`. The [contribution guide](CONTRIBUTING.md) covers automated browser checks.
 
 ## First experiment
 
@@ -36,6 +62,8 @@ The **Tutorials** and **Challenges** menus offer guided and independent exercise
 - Node failure immediately evicts affected pods. Real clusters have detection and eviction delays. Workers here have unlimited placement capacity. Restoring a worker does not move existing pods back.
 - Every four ticks the simplified HPA divides offered requests per second by target throughput per pod, rounds up and clamps to 1–9. It pauses during rollouts. Real Kubernetes uses sampled metrics, tolerance and stabilization policies. The lab omits a real API server, networking and container runtime.
 
-## Contribute
+## Community and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Project code and docs use the [MIT License](LICENSE). Bundled dependencies retain their [own licenses](public/THIRD-PARTY-NOTICES.txt). KubeLab is an independent educational project. Kubernetes is a trademark of The Linux Foundation. No endorsement is implied.
+Follow our [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities [privately](SECURITY.md).
+
+Project code and documentation use the [MIT License](LICENSE). Bundled dependencies retain their [own licenses](public/THIRD-PARTY-NOTICES.txt). KubeLab is an independent educational project. Kubernetes is a trademark of The Linux Foundation. No endorsement is implied.

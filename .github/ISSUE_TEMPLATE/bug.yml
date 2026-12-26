@@ -1,0 +1,34 @@
+name: Report a bug
+description: Report a broken control, inaccurate simulation or accessibility barrier.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data only. For vulnerabilities, follow our [security policy](https://github.com/vinpuj/kubelab/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and build
+      placeholder: Chrome on Android, GitHub Pages, Beginner mode
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps from a reset cluster
+      description: Include the exercise, traffic level and simulation speed if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include relevant event log entries or a screenshot if helpful.
+    validations:
+      required: true

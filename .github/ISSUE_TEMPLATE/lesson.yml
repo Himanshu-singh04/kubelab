@@ -1,0 +1,24 @@
+name: Propose a tutorial or challenge
+description: Help learners explore a Kubernetes concept.
+labels: [learning]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: What should learners be able to explain?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Starting state and learner actions
+      description: Describe the sequence, including any new simulator behavior you need.
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: Observable success condition
+      description: What should the map, metrics or log show? What would count as a failed attempt?
+    validations:
+      required: true

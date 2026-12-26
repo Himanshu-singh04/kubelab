@@ -851,6 +851,29 @@ function App() {
             )}
           </div>
         </section>
+        <footer>
+          <a
+            href="https://github.com/vinpuj/kubelab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            KubeLab on GitHub ↗
+          </a>
+          <a
+            href="https://github.com/vinpuj/kubelab/issues/1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Community Q&amp;A
+          </a>
+          <a
+            href="https://github.com/vinpuj/kubelab/contribute"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Find a first issue
+          </a>
+        </footer>
       </main>
       {modal && (
         <dialog
